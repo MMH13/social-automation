@@ -1,0 +1,62 @@
+name: Speaking from soul clock
+
+# Fires post-ss.yml on time at every slot in scheduled_ss/slots.json.
+#
+# Why (2026-12-08): GitHub's `schedule:` delivered only 1-4 of the 96 */15 runs a day
+# for post-ss.yml (~2%), so the page got ~2 of its 5 daily posts. Runs started with
+# workflow_dispatch are not throttled that way, and GITHUB_TOKEN may dispatch them.
+# So each clock run sleeps until the next slot, dispatches post-ss.yml, then dispatches
+# a fresh clock run: a self-sustaining chain with no external service or personal token.
+#
+# One chain only: the concurrency group lets one clock run at a time and keeps at most
+# one waiting (a newer waiting run replaces an older one), so extra starts cannot fork it.
+#
+# Restarting a broken chain: post-ss.yml re-arms the clock whenever none is running
+# (scripts/ensure_clock.sh), and so does the schedule below. Either is enough.
+# post-ss.yml keeps its own */15 schedule as a fallback; a doubled trigger is harmless
+# because its gate no-ops once the slots due so far are posted.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 */2 * * *"
+
+concurrency:
+  group: ss-clock
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      # A scheduled start means the chain may have broken: post anything owed right away.
+      - name: Catch up after a restart
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run post-ss.yml --ref master
+
+      - name: Wait for the next slot
+        id: wait
+        run: python scripts/clock_wait.py scheduled_ss/slots.json
+
+      - name: Fire the poster
+        if: steps.wait.outputs.fire == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Slot ${{ steps.wait.outputs.slot }} UTC - dispatching post-ss.yml"
+          gh workflow run post-ss.yml --ref master
+
+      - name: Re-arm the clock
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ss-clock.yml --ref master

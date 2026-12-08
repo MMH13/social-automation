@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: write     # 2026-12-08: lets the run restart ss-clock.yml (scripts/ensure_clock.sh)
   contents: write
   issues: write
 
@@ -30,6 +31,12 @@ jobs:
       - id: check
         # 2026-11-19: typed plan - 3 reels + 2 photocards a day (scheduled_ss/slots.json).
         run: python scripts/is_due.py scheduled_ss/content.json --plan=scheduled_ss/slots.json
+      # 2026-12-08: the on-time trigger is ss-clock.yml. Any run of this workflow, even
+      # one with nothing due, restarts that clock if its chain has broken.
+      - name: Keep the clock running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ensure_clock.sh
 
   post:
     needs: gate
