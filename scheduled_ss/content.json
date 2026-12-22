@@ -11215,5 +11215,605 @@
     "text": "Peace looks good on me. I'm not trading it for anyone's attention again.",
     "fb_caption": "🖤",
     "ig_caption": "🖤"
+  },
+  {
+    "id": 601,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "Are you tired, or are you unhappy?",
+      "Sleep fixes one of them.",
+      "You slept nine hours last night."
+    ],
+    "scenes": [
+      1,
+      21,
+      32
+    ],
+    "fb_caption": "which one is it, honestly?",
+    "ig_caption": "which one is it, honestly?",
+    "hook_style": "question",
+    "voice": "am_michael"
+  },
+  {
+    "id": 602,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Family and memory",
+    "phrases": [
+      "Your mum typed for four minutes.",
+      "The message said, \"Ok.\"",
+      "Ring her."
+    ],
+    "scenes": [
+      11,
+      8,
+      7
+    ],
+    "fb_caption": "she had more to say than that",
+    "ig_caption": "she had more to say than that",
+    "hook_style": "second_person",
+    "voice": "af_bella"
+  },
+  {
+    "id": 603,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "\"It's not a big deal,\" you said.",
+      "You've thought about it every night since March.",
+      "It was a big deal."
+    ],
+    "scenes": [
+      28,
+      1,
+      22
+    ],
+    "fb_caption": "you're allowed to say it hurt",
+    "ig_caption": "you're allowed to say it hurt",
+    "hook_style": "dialogue",
+    "voice": "am_puck"
+  },
+  {
+    "id": 604,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "You still walk the long way home.",
+      "Their café is on the short way.",
+      "It's been two years."
+    ],
+    "scenes": [
+      3,
+      6,
+      27
+    ],
+    "fb_caption": "some streets take longer to get back",
+    "ig_caption": "some streets take longer to get back",
+    "hook_style": "second_person",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 605,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Faith and small mercies",
+    "phrases": [
+      "Someone prayed for you this week.",
+      "She didn't mention it.",
+      "She never does."
+    ],
+    "scenes": [
+      24,
+      25,
+      11
+    ],
+    "fb_caption": "you probably know who she is",
+    "ig_caption": "you probably know who she is",
+    "hook_style": "second_person",
+    "voice": "am_echo"
+  },
+  {
+    "id": 606,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "Why did you check your phone just now?",
+      "Nobody had texted.",
+      "You were hoping, and you know who for."
+    ],
+    "scenes": [
+      8,
+      31,
+      28
+    ],
+    "fb_caption": "you know exactly whose name you wanted to see",
+    "ig_caption": "you know exactly whose name you wanted to see",
+    "hook_style": "question",
+    "voice": "af_bella"
+  },
+  {
+    "id": 607,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Family and memory",
+    "phrases": [
+      "When did your parents get old?",
+      "Mine did it between two visits home.",
+      "This time, Dad held the rail on the stairs."
+    ],
+    "scenes": [
+      36,
+      10,
+      31
+    ],
+    "fb_caption": "he let go of it when he saw me looking",
+    "ig_caption": "he let go of it when he saw me looking",
+    "hook_style": "question",
+    "voice": "am_puck"
+  },
+  {
+    "id": 608,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Dated concrete scenes",
+    "phrases": [
+      "They were rude to you at work today.",
+      "You've been rewriting your answer since the bus.",
+      "It's a great answer. Now go to sleep."
+    ],
+    "scenes": [
+      13,
+      2,
+      21
+    ],
+    "fb_caption": "the best comebacks always arrive around 11pm",
+    "ig_caption": "the best comebacks always arrive around 11pm",
+    "hook_style": "second_person",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 609,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Work money and friendship",
+    "phrases": [
+      "Your friend went quiet three weeks ago.",
+      "She's still posting. She's still funny.",
+      "Check on her anyway."
+    ],
+    "scenes": [
+      34,
+      38,
+      8
+    ],
+    "fb_caption": "the funny ones are easy to miss",
+    "ig_caption": "the funny ones are easy to miss",
+    "hook_style": "second_person",
+    "voice": "am_echo"
+  },
+  {
+    "id": 610,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "I still make the tea too strong.",
+      "That's how he liked it.",
+      "I never have."
+    ],
+    "scenes": [
+      4,
+      7,
+      12
+    ],
+    "fb_caption": "four minutes, no sugar, every morning",
+    "ig_caption": "four minutes, no sugar, every morning",
+    "hook_style": "confession",
+    "voice": "am_michael"
+  },
+  {
+    "id": 611,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "They left you on read on Tuesday.",
+      "It's Sunday. You've made up four excuses for them.",
+      "They haven't sent you one."
+    ],
+    "scenes": [
+      6,
+      1,
+      28
+    ],
+    "fb_caption": "put the excuses down for tonight",
+    "ig_caption": "put the excuses down for tonight",
+    "hook_style": "second_person",
+    "voice": "am_puck"
+  },
+  {
+    "id": 612,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Far from home",
+    "phrases": [
+      "I prayed to get out of that town.",
+      "Now I find it on the map at night",
+      "and zoom in until I see our roof."
+    ],
+    "scenes": [
+      25,
+      8,
+      11
+    ],
+    "fb_caption": "the satellite photo is old. mum's washing is still on the line",
+    "ig_caption": "the satellite photo is old. mum's washing is still on the line",
+    "hook_style": "confession",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 613,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Dated concrete scenes",
+    "phrases": [
+      "What have you eaten today?",
+      "Coffee doesn't count. Neither does standing at the fridge.",
+      "Sit down. Have something warm."
+    ],
+    "scenes": [
+      39,
+      11,
+      4
+    ],
+    "fb_caption": "this is your reminder, from someone who also forgot lunch",
+    "ig_caption": "this is your reminder, from someone who also forgot lunch",
+    "hook_style": "question",
+    "voice": "am_echo"
+  },
+  {
+    "id": 614,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "I practised leaving him in the mirror.",
+      "Eleven times, I got as far as \"I think we.\"",
+      "On the twelfth, I packed."
+    ],
+    "scenes": [
+      32,
+      1,
+      9
+    ],
+    "fb_caption": "I never did finish the sentence",
+    "ig_caption": "I never did finish the sentence",
+    "hook_style": "confession",
+    "voice": "am_michael"
+  },
+  {
+    "id": 615,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Work money and friendship",
+    "phrases": [
+      "Remember when you gave this job one more year?",
+      "That was four years ago.",
+      "What was the plan, before this?"
+    ],
+    "scenes": [
+      13,
+      14,
+      19
+    ],
+    "fb_caption": "say the old plan out loud once. see how it feels",
+    "ig_caption": "say the old plan out loud once. see how it feels",
+    "hook_style": "question",
+    "voice": "af_bella"
+  },
+  {
+    "id": 616,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Family and memory",
+    "phrases": [
+      "Your dad won't say he misses you.",
+      "He'll tell you it rained there today.",
+      "Then he'll stay on the line."
+    ],
+    "scenes": [
+      35,
+      4,
+      12
+    ],
+    "fb_caption": "the weather report is never about the weather",
+    "ig_caption": "the weather report is never about the weather",
+    "hook_style": "second_person",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 617,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Dated concrete scenes",
+    "phrases": [
+      "You got home and sat in the dark.",
+      "Shoes on. Bag still on your shoulder.",
+      "Ten minutes. That was your whole evening off."
+    ],
+    "scenes": [
+      31,
+      1,
+      26
+    ],
+    "fb_caption": "nobody saw it, but it was a long day",
+    "ig_caption": "nobody saw it, but it was a long day",
+    "hook_style": "second_person",
+    "voice": "am_echo"
+  },
+  {
+    "id": 618,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "You deleted all the photos.",
+      "Then you opened \"Recently Deleted\"",
+      "and stayed there for an hour."
+    ],
+    "scenes": [
+      36,
+      8,
+      28
+    ],
+    "fb_caption": "thirty days is a long time to keep a door open",
+    "ig_caption": "thirty days is a long time to keep a door open",
+    "hook_style": "second_person",
+    "voice": "am_michael"
+  },
+  {
+    "id": 619,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Work money and friendship",
+    "phrases": [
+      "Who do you call first with good news?",
+      "You thought of a name just now.",
+      "When did you last tell them that?"
+    ],
+    "scenes": [
+      5,
+      36,
+      39
+    ],
+    "fb_caption": "everyone deserves to know they're somebody's first call",
+    "ig_caption": "everyone deserves to know they're somebody's first call",
+    "hook_style": "question",
+    "voice": "af_bella"
+  },
+  {
+    "id": 620,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "Whose voice calls you lazy when you rest?",
+      "It isn't yours.",
+      "You were nine when you first heard it."
+    ],
+    "scenes": [
+      1,
+      31,
+      36
+    ],
+    "fb_caption": "you can put that voice down now",
+    "ig_caption": "you can put that voice down now",
+    "hook_style": "question",
+    "voice": "am_puck"
+  },
+  {
+    "id": 621,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "You picked up two of something today.",
+      "Then you remembered, and put one back.",
+      "Nobody else in the shop knew."
+    ],
+    "scenes": [
+      38,
+      7,
+      33
+    ],
+    "fb_caption": "habits are the last thing to find out",
+    "ig_caption": "habits are the last thing to find out",
+    "hook_style": "second_person",
+    "voice": "am_echo"
+  },
+  {
+    "id": 622,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Far from home",
+    "phrases": [
+      "My daughter waved until the train turned.",
+      "I kept waving after that.",
+      "A stranger pretended not to see."
+    ],
+    "scenes": [
+      9,
+      35,
+      20
+    ],
+    "fb_caption": "thank you to that stranger, whoever you were",
+    "ig_caption": "thank you to that stranger, whoever you were",
+    "hook_style": "confession",
+    "voice": "am_michael"
+  },
+  {
+    "id": 623,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "Why are you always the one texting first?",
+      "Stop for one week.",
+      "Then look at who's still there."
+    ],
+    "scenes": [
+      29,
+      28,
+      33
+    ],
+    "fb_caption": "a quiet week will tell you a lot",
+    "ig_caption": "a quiet week will tell you a lot",
+    "hook_style": "question",
+    "voice": "af_bella"
+  },
+  {
+    "id": 624,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Family and memory",
+    "phrases": [
+      "When did you stop singing in the kitchen?",
+      "You used to do it badly, every morning.",
+      "Someone in that house misses it."
+    ],
+    "scenes": [
+      11,
+      39,
+      31
+    ],
+    "fb_caption": "what song was it?",
+    "ig_caption": "what song was it?",
+    "hook_style": "question",
+    "voice": "am_puck"
+  },
+  {
+    "id": 625,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Dated concrete scenes",
+    "phrases": [
+      "You said \"I'm fine\" in the lift today.",
+      "Then you ran the tap so nobody would hear.",
+      "I hope somebody asks you twice."
+    ],
+    "scenes": [
+      14,
+      32,
+      4
+    ],
+    "fb_caption": "so, how are you? really",
+    "ig_caption": "so, how are you? really",
+    "hook_style": "second_person",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 626,
+    "type": "reel2",
+    "variant": 0,
+    "theme": "Family and memory",
+    "phrases": [
+      "Nobody warned me about the second year.",
+      "The cards stop. The phone calls stop.",
+      "I still turn round to tell her things."
+    ],
+    "scenes": [
+      7,
+      12,
+      37
+    ],
+    "fb_caption": "if you know someone in their second year, ring them",
+    "ig_caption": "if you know someone in their second year, ring them",
+    "hook_style": "confession",
+    "voice": "am_michael"
+  },
+  {
+    "id": 627,
+    "type": "reel2",
+    "variant": 1,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "He remembered your birthday at eleven at night.",
+      "You'd kept your phone on loud all day.",
+      "You wrote back, \"No worries!\""
+    ],
+    "scenes": [
+      2,
+      8,
+      32
+    ],
+    "fb_caption": "there were some worries",
+    "ig_caption": "there were some worries",
+    "hook_style": "second_person",
+    "voice": "af_bella"
+  },
+  {
+    "id": 628,
+    "type": "reel2",
+    "variant": 2,
+    "theme": "Tough love and defiance",
+    "phrases": [
+      "What would you do with a free Wednesday?",
+      "Not the errands.",
+      "The thing you thought of first."
+    ],
+    "scenes": [
+      23,
+      13,
+      17
+    ],
+    "fb_caption": "tell me the first thing, before you talk yourself out of it",
+    "ig_caption": "tell me the first thing, before you talk yourself out of it",
+    "hook_style": "question",
+    "voice": "am_puck"
+  },
+  {
+    "id": 629,
+    "type": "reel2",
+    "variant": 3,
+    "theme": "Work money and friendship",
+    "phrases": [
+      "She laughed before I finished the joke.",
+      "She'd heard it a hundred times.",
+      "That's twenty years of friendship."
+    ],
+    "scenes": [
+      40,
+      30,
+      38
+    ],
+    "fb_caption": "she still tells it better than I do",
+    "ig_caption": "she still tells it better than I do",
+    "hook_style": "specific_detail",
+    "voice": "bf_emma"
+  },
+  {
+    "id": 630,
+    "type": "reel2",
+    "variant": 4,
+    "theme": "Longing and heartbreak",
+    "phrases": [
+      "There's a number you'll never delete.",
+      "Nobody has answered it for three years.",
+      "You still know it by heart."
+    ],
+    "scenes": [
+      12,
+      8,
+      1
+    ],
+    "fb_caption": "it's still under favourites",
+    "ig_caption": "it's still under favourites",
+    "hook_style": "second_person",
+    "voice": "am_echo"
   }
 ]
