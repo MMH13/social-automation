@@ -13,6 +13,8 @@ Run from this folder (Python 3.11):
    `python pick.py && python snap.py` - best take per scene, pauses, `voice.wav`, `timing.json`
    Female voice: `ref_female.py` makes a synthetic reference clip (needs `kokoro-onnx` and its model files);
    pass `ref_f.wav` as the last argument to `emo.py` and run `PACE=3.3 CENTER=200 python pick.py`.
+   Two voices: keep one chosen take per scene in `takes_male/` and `takes/` (female), then run `python duet.py`
+   instead of `pick.py`. `SPLIT` in that file says who speaks each caption card.
 4. `node render.js stills` - preview frames in `st/`; `node render.js full` - all frames (needs Playwright)
 5. `bash mix.sh ../../assets/music/calm_ambient.mp3 out.mp4`
 
