@@ -25,8 +25,8 @@ L=[("When you two fight... one of you chases, and one goes quiet. Which one are 
 ("By dinner, nobody is eating. She asks what's wrong. He says, nothing. She asks again.",.65,.35,.75),
 ("That night, she talks to the ceiling. He stares at his phone. Same bed. Two different worlds.",.6,.3,.75),
 ("One morning, her bag is by the door. And neither of them knows how they got here.",.75,.3,.75),
-("So that morning, Sam finally says it. I'm not against you. I'm scared too.",.8,.3,.8),
-("And Maya... puts the bag down.",.7,.3,.75),
+("So, that morning, he finally says it. I'm not against you. I'm scared too.",.8,.3,.8),
+("And she puts the bag down.",.7,.3,.75),
 ("They still fight sometimes. But now, it's the two of them against the pattern. Not against each other.",.6,.35,.75)]
 if __name__=='__main__':
     m=ChatterboxTTS.from_local('cb','cpu');OUT=os.environ.get('OUT','takes');os.makedirs(OUT,exist_ok=True)

@@ -19,6 +19,6 @@ S=[["When you two fight,","one of you chases,","and one goes quiet.","Which one 
 ["By dinner, nobody is eating.","She asks what's wrong.","He says, nothing.","She asks again."],
 ["That night,","she talks to the ceiling.","He stares at his phone.","Same bed.","Two different worlds."],
 ["One morning,","her bag is by the door.","And neither of them knows","how they got here."],
-["So that morning,","Sam finally says it.","I'm not against you.","I'm scared too."],
-["And Maya","puts the bag down."],
+["So, that morning,","he finally says it.","I'm not against you.","I'm scared too."],
+["And she","puts the bag down."],
 ["They still fight sometimes.","But now, it's the two of them","against the pattern.","Not against each other."]]
