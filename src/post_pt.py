@@ -14,7 +14,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from .media.image_maker import make_gradient_status, make_minimal_dark, make_psych_card
-from .media.narrated_video import make_narrated
+from .media.narrated_video import _duration, audio_ok, make_narrated
 from .media.reel_maker import make_reel
 from .publishers import facebook_publisher, instagram_publisher
 
@@ -28,7 +28,12 @@ QUEUE_FILE = ROOT / "scheduled_pt" / "content.json"
 # wanted again. The low-queue alert is the safety net here: it warns before the pool
 # empties, since nothing else will cover the gap.
 DAILY_TARGET = {"narrated": 10}
-POST_TYPE = "narrated"
+# 2026-12-27: Mamun moved this page to finished story videos ("type": "video"), at least 90
+# seconds long and for this page only. The mp4 is made beforehand (prototypes/illustrated_reel)
+# and committed under assets/pt_videos/. Narrated reels are under 90s, so they no longer post.
+POST_TYPE = "video"
+MIN_VIDEO_SECONDS = 90
+VIDEO_DIR = ROOT / "assets" / "pt_videos"
 
 # 2026-08-31: the daily health check found this page publishing 5 of 10. Same cause as
 # Speaking from soul had - GitHub delivers only a fraction of the scheduled slots, and
@@ -99,8 +104,8 @@ def save(queue) -> None:
 
 
 def pick_next(queue):
-    """Pick the next unposted narrated item. Narrated-only by design: other formats
-    are never selected, even when the narrated pool is empty - the page stays quiet
+    """Pick the next unposted POST_TYPE item. Single-format by design: other formats
+    are never selected, even when that pool is empty - the page stays quiet
     instead of silently switching format."""
     item = next((m for m in queue
                  if not m.get("posted_at") and m["type"] == POST_TYPE), None)
@@ -118,13 +123,24 @@ def post_one(queue, item) -> int:
 
     # A queue-builder bug once truncated 5 psych cards to a single character and they
     # published as "A" with the caption "n". Refuse to post obvious garbage.
-    body = item.get("title") if kind == "narrated" else item.get("text")
+    body = item.get("title") if kind in ("narrated", "video") else item.get("text")
     if not body or len(body.strip()) < 12:
         log(f"post_pt item{iid} ({kind}): text looks corrupted ({body!r}) - refusing to post")
         return 1
 
-    if kind in ("reel", "narrated"):
-        video = media_dir / f"item{iid:02d}.mp4"
+    if kind == "video":
+        video = VIDEO_DIR / Path(item.get("video") or "missing").name
+        if not video.is_file():
+            log(f"post_pt item{iid}: {video.name} is not in assets/pt_videos - refusing to post")
+            return 1
+        seconds = _duration(video)
+        if seconds < MIN_VIDEO_SECONDS or not audio_ok(video):
+            log(f"post_pt item{iid}: {video.name} is {seconds:.0f}s (minimum {MIN_VIDEO_SECONDS}s) "
+                f"or has no usable audio - refusing to post")
+            return 1
+
+    if kind in ("reel", "narrated", "video"):
+        video = video if kind == "video" else media_dir / f"item{iid:02d}.mp4"
         if not video.exists():
             if kind == "narrated":
                 built = make_narrated(
@@ -144,8 +160,16 @@ def post_one(queue, item) -> int:
                 log(f"post_pt item{iid}: {kind} render failed")
                 return 1
         try:
-            fb_url = facebook_publisher.publish_reel(item["ig_caption"], video)
+            # Meta's reel endpoint only accepts 3-90s, so longer videos go to the page's
+            # normal video endpoint. Not yet confirmed live that a 2-min video is accepted.
+            publish_fb = (facebook_publisher.publish_video if kind == "video"
+                          else facebook_publisher.publish_reel)
+            fb_url = publish_fb(item["ig_caption"], video)
         except Exception as e:
+            if kind == "video":
+                # No blind retry: a timeout can mean the upload went through after all.
+                log(f"post_pt item{iid}: FB video FAILED: {e}")
+                return 1
             log(f"post_pt item{iid}: FB reel failed ({e}); trying plain video")
             try:
                 fb_url = facebook_publisher.publish_video(item["ig_caption"], video)

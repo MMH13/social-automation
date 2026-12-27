@@ -2,7 +2,8 @@
 
 Test format for Psychology Tube: two original animated characters, a scene change every
 3-6 seconds, word-by-word captions in a band above the art, expressive Chatterbox narration.
-Not connected to the posting queue or any workflow.
+To publish: copy the finished mp4 to `assets/pt_videos/` and add a `"type": "video"` item to
+`scheduled_pt/content.json`. Only `src/post_pt.py` (Psychology Tube) reads that type.
 
 Rules from Mamun (2026-12-27):
 - Psychology Tube only. Never post these videos on another page.

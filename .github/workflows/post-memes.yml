@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: check
-        run: python scripts/is_due.py scheduled_pt/content.json 3 --offset=5 --type=narrated
+        run: python scripts/is_due.py scheduled_pt/content.json 3 --offset=5 --type=video
 
   post:
     needs: gate
@@ -38,18 +38,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-      - name: Install CPU torch first (avoids the 2.5GB CUDA build)
-        run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements-video.txt
-      - name: Install ffmpeg + espeak-ng (reels / TTS fallback)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-      - name: Cache kokoro TTS model
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/huggingface
-            ~/.cache/torch
-          key: kokoro-models-v1
+      # Finished videos only (2026-12-27): no torch, kokoro or espeak needed at post time.
+      - run: pip install -r requirements.txt
+      - name: Install ffmpeg (length and audio check)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Build .env from secrets
         run: |
           cat > .env << EOF
@@ -62,7 +54,7 @@ jobs:
           CLOUDINARY_API_KEY=${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET=${{ secrets.CLOUDINARY_API_SECRET }}
           EOF
-      - name: Post next item (meme / psych / status / reel)
+      - name: Post next finished video
         run: python -m src.post_pt
       - name: Commit queue state
         if: always()
@@ -90,10 +82,8 @@ jobs:
       - name: Check queue depth
         id: queue
         if: always()
-        # --only-type=narrated because the page is narrated-only now: counting the ~50
-        # skipped meme/psych/status items would overstate the runway and delay the warning
-        # past the point where it is useful. Nothing covers a gap if narrated runs dry.
-        run: python scripts/queue_check.py scheduled_pt/content.json 3 "Psychology Tube" --only-type=narrated
+        # Count finished videos only: no other type is ever posted.
+        run: python scripts/queue_check.py scheduled_pt/content.json 3 "Psychology Tube" --only-type=video
       - name: Open low-queue issue
         if: always() && steps.queue.outputs.any_low == 'true'
         env:
@@ -101,9 +91,9 @@ jobs:
         run: |
           TITLE="Psychology Tube queue running low"
           EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number')
-          BODY="Only ${{ steps.queue.outputs.left }} narrated item(s) left (~${{ steps.queue.outputs.days }} days at 3/day).
-          The page is narrated-only - no other format will cover the gap, so it goes quiet when this hits zero.
-          Refill the narrated items in \`scheduled_pt/content.json\`."
+          BODY="Only ${{ steps.queue.outputs.left }} finished video(s) left (~${{ steps.queue.outputs.days }} days at 3/day).
+          The page posts finished videos only - no other format will cover the gap, so it goes quiet when this hits zero.
+          Add videos to \`assets/pt_videos\` and queue them in \`scheduled_pt/content.json\`."
           if [ -z "$EXISTING" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
           else
