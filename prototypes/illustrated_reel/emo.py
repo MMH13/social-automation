@@ -1,0 +1,28 @@
+"""Expressive narration: one take per scene, each with its own emotion setting.
+usage: emo.py <seed> <scene,scene,...>  -> takes/<scene>_<seed>.wav"""
+import sys,time,os,torch,soundfile as sf
+from chatterbox.tts import ChatterboxTTS
+torch.set_num_threads(int(os.environ.get('TH','2')))
+# (text, exaggeration, cfg_weight, temperature): more exaggeration = more feeling, lower cfg = slower, looser delivery
+L=[("When you two fight... one of you chases, and one goes quiet. Which one are you?",.6,.4,.75),
+("It starts small. A text that sounds... a little cold.",.55,.35,.75),
+("One of you feels the distance, and reaches for it. Are we okay? Talk to me!",.85,.35,.8),
+("The other feels the pressure, and pulls away. I'm fine. I just need space.",.65,.35,.75),
+("So the chaser pushes harder!",.85,.4,.8),
+("And the quiet one... builds a wall.",.55,.3,.75),
+("From one side, it looks like they don't care.",.75,.3,.8),
+("From the other side, it feels like nothing is ever enough.",.8,.3,.8),
+("But look closer. Both of them... are scared.",.65,.3,.75),
+("One is afraid of being left. The other is afraid of failing you.",.8,.3,.8),
+("Psychologists call it the demand withdraw pattern. And the pattern is the problem, not the person.",.5,.45,.7),
+("So if you chase, ask softer. Say, I miss you. Not, you never talk.",.7,.35,.8),
+("If you go quiet, don't just disappear. Say, I need twenty minutes, and I'm coming back.",.65,.4,.75),
+("That's how the wall comes down. One brick at a time.",.7,.3,.75),
+("So, which one are you? The chaser, or the quiet one?",.65,.4,.75)]
+if __name__=='__main__':
+    m=ChatterboxTTS.from_local('cb','cpu');os.makedirs('takes',exist_ok=True)
+    seed=int(sys.argv[1])
+    for i in map(int,sys.argv[2].split(',')):
+        t=time.time();torch.manual_seed(seed*100+i);x=L[i-1]
+        w=m.generate(x[0],exaggeration=x[1],cfg_weight=x[2],temperature=x[3]).squeeze().numpy()
+        sf.write(f'takes/{i:02d}_{seed}.wav',w,m.sr);print(i,seed,round(len(w)/m.sr,2),'s audio in',round(time.time()-t,1),flush=True)

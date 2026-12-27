@@ -10,7 +10,7 @@ for s in d['scenes']:
     cs=s['cards']
     for i,c in enumerate(cs):
         t=c[0][1];g=min(on,key=lambda o:abs(o-t))
-        if abs(g-t)<.4:
+        if -.06<g-t<.35:
             for ws,anchor in ((c,c[-1][2]),)+(((cs[i-1],cs[i-1][0][1]),) if i else ()):
                 if ws is c: f=lambda v,A=t,B=anchor:g+(v-A)*(B-g)/(B-A)
                 else:

@@ -1,0 +1,16 @@
+# scene -> caption cards
+S=[["When you two fight,","one of you chases,","and one goes quiet.","Which one are you?"],
+["It starts small.","A text that sounds","a little cold."],
+["One of you feels the distance,","and reaches for it.","Are we okay?","Talk to me."],
+["The other feels the pressure,","and pulls away.","I'm fine.","I just need space."],
+["So the chaser","pushes harder."],
+["And the quiet one","builds a wall."],
+["From one side, it looks like","they don't care."],
+["From the other side,","it feels like","nothing is ever enough."],
+["But look closer.","Both of them","are scared."],
+["One is afraid","of being left.","The other is afraid","of failing you."],
+["Psychologists call it","the demand withdraw pattern.","And the pattern is the problem,","not the person."],
+["So if you chase,","ask softer.","Say, I miss you.","Not, you never talk."],
+["If you go quiet,","don't just disappear.","Say, I need twenty minutes,","and I'm coming back."],
+["That's how the wall comes down.","One brick","at a time."],
+["So, which one are you?","The chaser,","or the quiet one?"]]
