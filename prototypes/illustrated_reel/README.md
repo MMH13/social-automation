@@ -8,8 +8,10 @@ To publish: copy the finished mp4 to `assets/pt_videos/` and add a `"type": "vid
 Rules from Mamun (2026-12-27):
 - Psychology Tube only. Never post these videos on another page.
 - At least 90 seconds (`duet.py` refuses anything shorter).
-- Tell a story: a hook in the first seconds, an open question paid off near the end, named characters,
-  and both narrators sharing the lines about 50/50.
+- Tell a story: a hook in the first seconds, an open question paid off near the end, named characters.
+- One narrator per video, never both. Half the videos are male and half female (15 and 15 in 30 days),
+  alternating by day, to test which voice does better. Build with `VOICE=F` or `VOICE=M`, and set
+  `"narrator"` on the queue item so results can be compared.
 
 Run from this folder (Python 3.11):
 

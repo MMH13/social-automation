@@ -43,9 +43,11 @@ VIDEO_DIR = ROOT / "assets" / "pt_videos"
 # ~150 plays, so volume was diluting early engagement. Slots sit at 05:00/13:00/21:00 UTC
 # (audience is 35% US, then PH/GB/AU): 1am/9am/5pm ET. Keep SLOT_OFFSET_HOURS in step with
 # --offset in post-memes.yml's gate (scripts/is_due.py).
-DAILY_POSTS = 3
-SLOT_OFFSET_HOURS = 5
-GAP_SECONDS = 86400 // DAILY_POSTS                      # 28800s = 8h
+# 2026-12-28: one story video a day at 13:00 UTC (7pm Dhaka). Male and female narrators are
+# being compared, so every video gets the same slot.
+DAILY_POSTS = 1
+SLOT_OFFSET_HOURS = 13
+GAP_SECONDS = 86400 // DAILY_POSTS                      # one slot a day
 SLOT_MINUTES = sorted(((SLOT_OFFSET_HOURS * 3600 + i * GAP_SECONDS) % 86400) // 60
                       for i in range(DAILY_POSTS))
 # 2026-09-01: the workflow polls every 15 minutes instead of firing at the 10 slots.
@@ -55,7 +57,7 @@ SLOT_MINUTES = sorted(((SLOT_OFFSET_HOURS * 3600 + i * GAP_SECONDS) % 86400) // 
 # schedule* events rather than anything specific to this workflow). With cap=1 that
 # ceiling IS the daily total. Replaying the actual delivered run times from 2026-09-02
 # through the real picker: cap=1 -> 7/10, cap=2 with a 10 min in-run sleep -> 10/10.
-MAX_PER_RUN = 1          # 3/day at 8h spacing: a late run posts one, never bunches
+MAX_PER_RUN = 1          # a late run posts one, never bunches
 SPACING_SECONDS = 600
 # 2026-11-10: was 6h. GitHub runs land 2-4h late, so a 6h minimum pushed the 3rd post past
 # midnight (the day's count resets) on 8 of the first 13 days: 31 posted vs 39 due. 2h still

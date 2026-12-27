@@ -1,9 +1,12 @@
-"""Two narrators: F voices the chaser, M the quiet one, shared lines are traded.
+"""One narrator per video: VOICE=F or VOICE=M python duet.py (Mamun runs male vs female as a test).
+Without VOICE it mixes both voices line by line using SPLIT.
 Needs takes/ and takes_male/ with ONE chosen take per scene. Writes voice.wav + timing.json."""
 import glob
 SPLIT={1:'FFMF',2:'FFF',3:'FFFF',4:'MMMM',5:'FF',6:'MM',7:'FF',8:'MMM',9:'FMM',10:'FFMM',11:'FFMM',12:'FFFF',13:'MMMM',14:'FMM',15:'FMM',
  16:'FFF',17:'MMMM',18:'FFFF',19:'MMMMM',20:'FFFF',21:'MMMM',22:'FF',23:'MMMM'}
 ORDER=[1,16,17,2,3,4,18,5,6,19,7,8,20,9,10,11,12,13,21,22,14,23,15]  # story order; 90s minimum per Mamun  # one letter per caption card
+import os
+if os.environ.get('VOICE'): SPLIT={k:os.environ['VOICE']*len(v) for k,v in SPLIT.items()}
 src=open('pick.py').read();exec(src[:src.index('clock=.1;out=[]')])
 import os;os.makedirs('seg',exist_ok=True)
 BEAT.update({(16,9):.35,(17,3):.25,(17,7):.3,(17,11):.25,(18,5):.3,(18,9):.2,(18,12):.4,(19,2):.1,(19,7):.3,(19,12):.45,(19,14):.35,(20,2):.2,(20,8):.35,(21,3):.2,(21,7):.45,(21,11):.45,(22,2):.05,(23,4):.35,(23,14):.35})
