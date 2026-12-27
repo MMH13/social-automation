@@ -1,8 +1,9 @@
 """Two narrators: F voices the chaser, M the quiet one, shared lines are traded.
-Needs takes/ (female) and takes_male/ with ONE chosen take per scene. Writes voice.wav + timing.json."""
+Needs takes/ and takes_male/ with ONE chosen take per scene. Writes voice.wav + timing.json."""
 import glob
-SPLIT={1:'FFMF',2:'MMM',3:'FFFF',4:'MMMM',5:'FF',6:'MM',7:'FF',8:'MMM',9:'FMM',10:'FFMM',11:'FFMM',12:'FFFF',13:'MMMM',14:'FMM',15:'FFM'}  # one letter per caption card
+SPLIT={1:'FFMF',2:'MMM',3:'FFFF',4:'MMMM',5:'FF',6:'MM',7:'FF',8:'MMM',9:'FMM',10:'FFMM',11:'FFMM',12:'FFFF',13:'MMMM',14:'FMM',15:'FMM'}  # one letter per caption card
 src=open('pick.py').read();exec(src[:src.index('clock=.1;out=[]')])
+import os;os.makedirs('seg',exist_ok=True)
 clock=.1;out=[];scenes=[];secs={'F':0,'M':0}
 for i,sc in enumerate(S,1):
     words=[w for c in sc for w in c.split()];V={}
@@ -20,7 +21,7 @@ for i,sc in enumerate(S,1):
         x=0 if k==0 else cut(at[k]);y=len(a) if e==len(sc)-1 else cut(at[e+1])
         g=a[x:y].copy();on=np.where(np.abs(g)>.01)[0];x+=max(0,on[0]-500);g=a[x:min(y,x-max(0,on[0]-500)+on[-1]+1800)].copy()
         g*=.09/np.sqrt(np.mean(g[np.abs(g)>.01]**2));f=min(240,len(g)//4);g[:f]*=np.linspace(0,1,f);g[-f:]*=np.linspace(1,0,f)
-        out.append((clock,g));secs[v]+=len(g)/SR
+        sf.write(f'seg/{i:02d}_{k}{v}.wav',g,SR);out.append((clock,g));secs[v]+=len(g)/SR
         for c in range(k,e+1): cards.append([[w,round(clock+max(0,t[at[c]+j][0]-x/SR),3),round(clock+t[at[c]+j][1]-x/SR,3)] for j,w in enumerate(sc[c].split())])
         clock+=len(g)/SR
         if e+1<len(sc): clock+=.3 if sc[e][-1] in '.?!' else .1
