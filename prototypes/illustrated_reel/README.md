@@ -30,3 +30,8 @@ Run from this folder (Python 3.11):
 Spoken lines and emotion settings are in `emo.py` (`L`), caption cards in `cards.py` (`S`), pauses in
 `pick.py` (`BEAT`). Each scene has a matching hand-written scene in
 `draw.js` (`SC`). The font is Baloo 2 (SIL OFL, license included).
+
+## New videos (from video 2 on)
+Copy `v02_always_fine/` and change only `story.py` (lines, emotion, caption cards, pauses) and `scenes.js` (drawings).
+`emo.py` records takes, `VOICE=M|F TOOLS=.. python build.py` picks the best ones, then `../snap.py`, `render.js full`, `../mix.sh`.
+Avoid character names that sound like a word in the script: "Ben" was heard as "been".

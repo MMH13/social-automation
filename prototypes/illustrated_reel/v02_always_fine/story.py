@@ -1,0 +1,48 @@
+"""Video 2 (male narrator): the friend who's always fine.
+L: (text, exaggeration, cfg, temperature) per scene. S: the same words split into caption cards."""
+L=[("You have one friend who's always fine. They might be the least fine person you know.",.65,.38,.75),
+("And there's one question they can't answer with, fine. Wait for it.",.6,.4,.75),
+("This is Adam. Adam remembers every birthday. He picks up at two in the morning.",.55,.38,.75),
+("When you're moving, he brings the boxes. When you're crying, he brings the food.",.6,.35,.75),
+("And when you ask, how are you? He always says... I'm fine.",.65,.35,.75),
+("But here's what nobody sees. Some nights, he sits in his car, for ten minutes, before he can go inside.",.7,.3,.75),
+("He types, I'm not okay. He stares at it. Then he deletes it, and sends, all good!",.75,.3,.8),
+("Because he learned it early. He was seven, and he was crying. And someone told him, be strong.",.75,.3,.75),
+("So he became the strong one. And every year, he carried a little more.",.65,.3,.75),
+("Psychologists call it expressive suppression. You hide the feeling, but your body still carries it.",.5,.45,.7),
+("Then one Friday, it's his birthday. He remembered everyone's. And his phone... stays silent.",.75,.3,.75),
+("Until there's a knock at the door. It's Lily, with one small cake.",.65,.35,.75),
+("She asks, how are you? He smiles. I'm fine.",.65,.33,.75),
+("But this time, she doesn't leave. She sits down next to him. And she asks something else.",.65,.33,.75),
+("What's been heavy lately?",.75,.3,.75),
+("He opens his mouth to say, fine. And nothing comes out. For the first time in years, he cries.",.85,.28,.8),
+("She doesn't fix it. She doesn't give advice. She just stays.",.65,.3,.75),
+("You can answer, how are you, with one word. But that question opens a door.",.6,.38,.75),
+("So text that friend tonight. Don't ask if they're okay. Ask them what's been heavy.",.7,.38,.75),
+("And if you're the one who's always fine... you're allowed to put it down.",.8,.28,.75),
+("So, who did you think of? Send this to them.",.65,.38,.75)]
+S=[["You have one friend","who's always fine.","They might be","the least fine person you know."],
+["And there's one question","they can't answer with, fine.","Wait for it."],
+["This is Adam.","Adam remembers every birthday.","He picks up","at two in the morning."],
+["When you're moving,","he brings the boxes.","When you're crying,","he brings the food."],
+["And when you ask,","how are you?","He always says...","I'm fine."],
+["But here's what nobody sees.","Some nights, he sits in his car,","for ten minutes,","before he can go inside."],
+["He types, I'm not okay.","He stares at it.","Then he deletes it,","and sends, all good!"],
+["Because he learned it early.","He was seven,","and he was crying.","And someone told him,","be strong."],
+["So he became the strong one.","And every year,","he carried a little more."],
+["Psychologists call it","expressive suppression.","You hide the feeling,","but your body still carries it."],
+["Then one Friday, it's his birthday.","He remembered everyone's.","And his phone...","stays silent."],
+["Until there's a knock","at the door.","It's Lily,","with one small cake."],
+["She asks, how are you?","He smiles.","I'm fine."],
+["But this time, she doesn't leave.","She sits down next to him.","And she asks something else."],
+["What's been heavy lately?"],
+["He opens his mouth","to say, fine.","And nothing comes out.","For the first time in years,","he cries."],
+["She doesn't fix it.","She doesn't give advice.","She just stays."],
+["You can answer, how are you,","with one word.","But that question","opens a door."],
+["So text that friend tonight.","Don't ask if they're okay.","Ask them what's been heavy."],
+["And if you're the one","who's always fine...","you're allowed","to put it down."],
+["So, who did you think of?","Send this to them."]]
+for (t,*_),s in zip(L,S): assert t.split()==' '.join(s).split(),(t,s)
+# extra dramatic pauses: (scene, index of the word after the pause) -> seconds; GAP: silence after a scene
+BEATS={(5,10):.45,(7,9):.5,(8,16):.3,(11,12):.5,(13,7):.45,(16,7):.55,(16,11):.5,(16,17):.3,(17,8):.5,(20,8):.5}
+GAP={1:.35,2:.35,6:.4,8:.55,11:.6,14:.35,15:1.1,16:.7,17:.6,18:.75,20:1.1}
