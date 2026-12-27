@@ -18,12 +18,21 @@ L=[("When you two fight... one of you chases, and one goes quiet. Which one are 
 ("So if you chase, ask softer. Say, I miss you. Not, you never talk.",.7,.35,.8),
 ("If you go quiet, don't just disappear. Say, I need twenty minutes, and I'm coming back.",.65,.4,.75),
 ("That's how the wall comes down. One brick at a time.",.7,.3,.75),
-("So, which one are you? The chaser, or the quiet one?",.65,.4,.75)]
+("So, which one are you? The chaser, or the quiet one?",.65,.4,.75),
+# 16+: story scenes added for the 90s+ cut
+("And there's one small sentence that can end it. We'll get to it.",.6,.4,.75),
+("This is Maya. And this is Sam. They love each other. That was never the problem.",.55,.35,.75),
+("By dinner, nobody is eating. She asks what's wrong. He says, nothing. She asks again.",.65,.35,.75),
+("That night, she talks to the ceiling. He stares at his phone. Same bed. Two different worlds.",.6,.3,.75),
+("One morning, her bag is by the door. And neither of them knows how they got here.",.75,.3,.75),
+("So that morning, Sam finally says it. I'm not against you. I'm scared too.",.8,.3,.8),
+("And Maya... puts the bag down.",.7,.3,.75),
+("They still fight sometimes. But now, it's the two of them against the pattern. Not against each other.",.6,.35,.75)]
 if __name__=='__main__':
-    m=ChatterboxTTS.from_local('cb','cpu');os.makedirs('takes',exist_ok=True)
-    seed=int(sys.argv[1])
+    m=ChatterboxTTS.from_local('cb','cpu');OUT=os.environ.get('OUT','takes');os.makedirs(OUT,exist_ok=True)
+    seeds=map(int,sys.argv[1].split(','))
     if len(sys.argv)>3: m.prepare_conditionals(sys.argv[3])
-    for i in map(int,sys.argv[2].split(',')):
+    for seed,i in ((s,i) for s in seeds for i in map(int,sys.argv[2].split(','))):
         t=time.time();torch.manual_seed(seed*100+i);x=L[i-1]
         w=m.generate(x[0],exaggeration=x[1],cfg_weight=x[2],temperature=x[3]).squeeze().numpy()
-        sf.write(f'takes/{i:02d}_{seed}.wav',w,m.sr);print(i,seed,round(len(w)/m.sr,2),'s audio in',round(time.time()-t,1),flush=True)
+        sf.write(f'{OUT}/{i:02d}_{seed}.wav',w,m.sr);print(i,seed,round(len(w)/m.sr,2),'s audio in',round(time.time()-t,1),flush=True)

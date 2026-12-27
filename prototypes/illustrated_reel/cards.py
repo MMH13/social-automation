@@ -13,4 +13,12 @@ S=[["When you two fight,","one of you chases,","and one goes quiet.","Which one 
 ["So if you chase,","ask softer.","Say, I miss you.","Not, you never talk."],
 ["If you go quiet,","don't just disappear.","Say, I need twenty minutes,","and I'm coming back."],
 ["That's how the wall comes down.","One brick","at a time."],
-["So, which one are you?","The chaser,","or the quiet one?"]]
+["So, which one are you?","The chaser,","or the quiet one?"],
+["And there's one small sentence","that can end it.","We'll get to it."],
+["This is Maya.","And this is Sam.","They love each other.","That was never the problem."],
+["By dinner, nobody is eating.","She asks what's wrong.","He says, nothing.","She asks again."],
+["That night,","she talks to the ceiling.","He stares at his phone.","Same bed.","Two different worlds."],
+["One morning,","her bag is by the door.","And neither of them knows","how they got here."],
+["So that morning,","Sam finally says it.","I'm not against you.","I'm scared too."],
+["And Maya","puts the bag down."],
+["They still fight sometimes.","But now, it's the two of them","against the pattern.","Not against each other."]]

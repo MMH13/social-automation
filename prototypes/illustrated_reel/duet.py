@@ -1,15 +1,23 @@
 """Two narrators: F voices the chaser, M the quiet one, shared lines are traded.
 Needs takes/ and takes_male/ with ONE chosen take per scene. Writes voice.wav + timing.json."""
 import glob
-SPLIT={1:'FFMF',2:'MMM',3:'FFFF',4:'MMMM',5:'FF',6:'MM',7:'FF',8:'MMM',9:'FMM',10:'FFMM',11:'FFMM',12:'FFFF',13:'MMMM',14:'FMM',15:'FMM'}  # one letter per caption card
+SPLIT={1:'FFMF',2:'FFF',3:'FFFF',4:'MMMM',5:'FF',6:'MM',7:'FF',8:'MMM',9:'FMM',10:'FFMM',11:'FFMM',12:'FFFF',13:'MMMM',14:'FMM',15:'FMM',
+ 16:'FFF',17:'MMMM',18:'FFFF',19:'MMMMM',20:'FFFF',21:'MMMM',22:'FF',23:'MMMM'}
+ORDER=[1,16,17,2,3,4,18,5,6,19,7,8,20,9,10,11,12,13,21,22,14,23,15]  # story order; 90s minimum per Mamun  # one letter per caption card
 src=open('pick.py').read();exec(src[:src.index('clock=.1;out=[]')])
 import os;os.makedirs('seg',exist_ok=True)
+BEAT.update({(16,9):.35,(17,3):.25,(17,7):.3,(17,11):.25,(18,5):.3,(18,9):.2,(18,12):.4,(19,2):.1,(19,7):.3,(19,12):.45,(19,14):.35,(20,2):.2,(20,8):.35,(21,3):.15,(21,7):.45,(21,11):.45,(22,2):.35,(23,4):.35,(23,14):.35})
 clock=.1;out=[];scenes=[];secs={'F':0,'M':0}
-for i,sc in enumerate(S,1):
+for i in ORDER:
+    sc=S[i-1]
     words=[w for c in sc for w in c.split()];V={}
     for v,d,p in (('F','takes',3.3),('M','takes_male',2.95)):
         if v not in SPLIT[i]: continue
-        PACE=p;r=look(glob.glob(f'{d}/{i:02d}_*.wav')[0],words);assert not r['miss'] and not r['extra'],(i,v,r['txt'])
+        PACE=p;c0=200 if v=='F' else 148;R=[]
+        for f in sorted(glob.glob(f'{d}/{i:02d}_*.wav')):   # several takes: keep the accurate, on-pitch, expressive one
+            r=look(f,words);sc_=min(r['st'],6.5)-max(0,abs(12*np.log2(r['hz']/c0))-1.5)-4*(len(r['miss'])+r['extra']);R.append((sc_,f,r))
+            if i>15: print(f,f"{r['D']:.1f}s {r['hz']:.0f}Hz {r['st']:.1f}st",r['miss'],r['txt'] if r['extra'] else '')
+        q=max(R,key=lambda x:x[0]);r=q[2];assert not r['miss'] and not r['extra'],(i,v,r['txt'])
         V[v]=pace(r['a'],r['t'],words,i)
     start=clock;cards=[];k=0;n=[len(c.split()) for c in sc];at=np.cumsum([0]+n)
     while k<len(sc):
@@ -26,8 +34,8 @@ for i,sc in enumerate(S,1):
         clock+=len(g)/SR
         if e+1<len(sc): clock+=.3 if sc[e][-1] in '.?!' else .1
         k=e+1
-    clock+=.4 if i in(8,10) else .22;scenes.append(dict(start=round(start,3),end=round(clock,3),cards=cards))
-total=clock+1.9;scenes[0]['start']=0;scenes[-1]['end']=total;buf=np.zeros(int((total+1)*SR))
+    clock+=.4 if i in(8,10,20,21) else .22;scenes.append(dict(id=i,start=round(start,3),end=round(clock,3),cards=cards))
+total=clock+1.9;assert total>=90,f'{total:.0f}s is under the 90s minimum';scenes[0]['start']=0;scenes[-1]['end']=total;buf=np.zeros(int((total+1)*SR))
 for t,a in out: k=int(t*SR);buf[k:k+len(a)]+=a
 sf.write('voice.wav',np.clip(buf[:int(total*SR)],-1,1),SR);json.dump(dict(total=total,scenes=scenes),open('timing.json','w'))
 print('total',round(total,1),{k:f'{v:.1f}s = {100*v/sum(secs.values()):.0f}%' for k,v in secs.items()})

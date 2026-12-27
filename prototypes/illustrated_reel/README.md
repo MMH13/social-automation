@@ -4,6 +4,12 @@ Test format for Psychology Tube: two original animated characters, a scene chang
 3-6 seconds, word-by-word captions in a band above the art, expressive Chatterbox narration.
 Not connected to the posting queue or any workflow.
 
+Rules from Mamun (2026-12-27):
+- Psychology Tube only. Never post these videos on another page.
+- At least 90 seconds (`duet.py` refuses anything shorter).
+- Tell a story: a hook in the first seconds, an open question paid off near the end, named characters,
+  and both narrators sharing the lines about 50/50.
+
 Run from this folder (Python 3.11):
 
 1. `pip install chatterbox-tts faster-whisper`
@@ -14,7 +20,7 @@ Run from this folder (Python 3.11):
    Female voice: `ref_female.py` makes a synthetic reference clip (needs `kokoro-onnx` and its model files);
    pass `ref_f.wav` as the last argument to `emo.py` and run `PACE=3.3 CENTER=200 python pick.py`.
    Two voices: keep one chosen take per scene in `takes_male/` and `takes/` (female), then run `python duet.py`
-   instead of `pick.py`. `SPLIT` in that file says who speaks each caption card.
+   instead of `pick.py`. `SPLIT` in that file says who speaks each caption card and `ORDER` sets the scene order.
 4. `node render.js stills` - preview frames in `st/`; `node render.js full` - all frames (needs Playwright)
 5. `bash mix.sh ../../assets/music/calm_ambient.mp3 out.mp4`
 
