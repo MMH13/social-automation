@@ -1,0 +1,7 @@
+*.onnx
+*.bin
+*.wav
+*.mp4
+l.txt
+st/
+ve/
