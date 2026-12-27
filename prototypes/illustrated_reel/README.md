@@ -11,6 +11,8 @@ Run from this folder (Python 3.11):
    Hugging Face `ResembleAI/chatterbox` into `cb/`, and all files of `Systran/faster-whisper-small.en` into `wsp/`.
 3. `python emo.py 1 1,2,...,15` and again with seed 2 (about 10s of CPU per second of speech), then
    `python pick.py && python snap.py` - best take per scene, pauses, `voice.wav`, `timing.json`
+   Female voice: `ref_female.py` makes a synthetic reference clip (needs `kokoro-onnx` and its model files);
+   pass `ref_f.wav` as the last argument to `emo.py` and run `PACE=3.3 CENTER=200 python pick.py`.
 4. `node render.js stills` - preview frames in `st/`; `node render.js full` - all frames (needs Playwright)
 5. `bash mix.sh ../../assets/music/calm_ambient.mp3 out.mp4`
 

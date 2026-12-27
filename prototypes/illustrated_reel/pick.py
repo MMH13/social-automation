@@ -6,6 +6,8 @@ from emo import L
 from cards import S
 SR=24000;W=WhisperModel('wsp',device='cpu',compute_type='int8',cpu_threads=4)
 nz=lambda w:{'20':'twenty','5':'five'}.get(re.sub(r"[^a-z0-9']",'',w.lower()),re.sub(r"[^a-z0-9']",'',w.lower()))
+CENTER=float(__import__('os').environ.get('CENTER','148'))  # target median pitch: ~148 male, ~200 female
+PACE=float(__import__('os').environ.get('PACE','2.95'))  # words per second of actual speech
 force=dict(map(int,a.split('=')) for a in sys.argv[1:])
 def look(f,words):
     a,_=sf.read(f);i=np.where(np.abs(a)>.012)[0];a=a[max(0,i[0]-700):i[-1]+2500]
@@ -24,7 +26,7 @@ def look(f,words):
 # extra breath after a sentence, and longer dramatic beats: (scene, index of the word that comes after the beat)
 BEAT={(1,4):.22,(1,12):.4,(2,3):.35,(2,7):.22,(3,10):.35,(3,13):.3,(4,8):.3,(4,10):.42,(6,4):.25,(7,6):.2,(8,4):.15,(9,3):.4,(9,6):.35,(10,6):.45,(11,8):.35,(11,14):.2,(12,4):.15,(12,6):.35,(12,10):.35,(13,4):.15,(13,7):.35,(13,11):.2,(14,6):.35,(15,5):.35,(15,7):.2}
 def pace(a,t,words,sc):
-    talk=sum(max(.05,y-x) for x,y in t);k=float(np.clip(len(words)/talk and (2.95/(len(words)/talk)),.82,1.0))
+    talk=sum(max(.05,y-x) for x,y in t);k=float(np.clip(len(words)/talk and (PACE/(len(words)/talk)),.82,1.0))
     sf.write('_a.wav',a,SR);subprocess.run(['ffmpeg','-v','error','-y','-i','_a.wav','-af',f'rubberband=tempo={k}:formant=preserved:pitchq=quality' if RB else f'atempo={k}','-ar',str(SR),'-ac','1','_b.wav'],check=True)
     a,_=sf.read('_b.wav');t=[[x/k,y/k] for x,y in t]
     e=np.sqrt(np.convolve(a**2,np.ones(480)/480,'same'));o=[];last=0;add=0;T=[]
@@ -39,7 +41,7 @@ clock=.1;out=[];scenes=[];allok=True
 for i,sc in enumerate(S,1):
     words=[w for c in sc for w in c.split()];best=None
     for f in sorted(glob.glob(f'takes/{i:02d}_*.wav')):
-        seed=int(f[-5]);r=look(f,words);rate=len(words)/r['D'];score=min(r['st'],6.5)-1.0*max(0,abs(12*np.log2(r['hz']/148))-1.5)-4*len(r['miss'])-4*r['extra']-max(0,rate-3.4)*2-max(0,1.5-rate)*3
+        seed=int(f[-5]);r=look(f,words);rate=len(words)/r['D'];score=min(r['st'],6.5)-1.0*max(0,abs(12*np.log2(r['hz']/CENTER))-1.5)-4*len(r['miss'])-4*r['extra']-max(0,rate-3.4)*2-max(0,1.5-rate)*3
         print(i,seed,f"{r['D']:.1f}s {rate:.1f}w/s pitch {r['hz']:.0f}Hz move {r['st']:.1f}st",'MISS '+str(r['miss']) if r['miss'] else '','EXTRA '+r['txt'] if r['extra'] else '')
         if i in force: score=99 if seed==force[i] else -99
         if best is None or score>best[0]: best=(score,seed,r)

@@ -1,5 +1,5 @@
 """Expressive narration: one take per scene, each with its own emotion setting.
-usage: emo.py <seed> <scene,scene,...>  -> takes/<scene>_<seed>.wav"""
+usage: emo.py <seed> <scene,scene,...> [reference.wav]  -> takes/<scene>_<seed>.wav"""
 import sys,time,os,torch,soundfile as sf
 from chatterbox.tts import ChatterboxTTS
 torch.set_num_threads(int(os.environ.get('TH','2')))
@@ -22,6 +22,7 @@ L=[("When you two fight... one of you chases, and one goes quiet. Which one are 
 if __name__=='__main__':
     m=ChatterboxTTS.from_local('cb','cpu');os.makedirs('takes',exist_ok=True)
     seed=int(sys.argv[1])
+    if len(sys.argv)>3: m.prepare_conditionals(sys.argv[3])
     for i in map(int,sys.argv[2].split(',')):
         t=time.time();torch.manual_seed(seed*100+i);x=L[i-1]
         w=m.generate(x[0],exaggeration=x[1],cfg_weight=x[2],temperature=x[3]).squeeze().numpy()
