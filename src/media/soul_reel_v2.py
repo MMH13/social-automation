@@ -182,8 +182,10 @@ def make_illustrated_reel(
                 running = f"bgx{i}"
                 cum += scene_d[i]
             chain += f"[{running}]"
+        # 2027-01-01: no fade-in from black. Facebook uses the first frame as the cover, so the
+        # fade made every reel show up as a black box on the page.
         chain += (f"noise=alls=11:allf=t,vignette=PI/4,"
-                  f"fade=t=in:st=0:d=0.5,fade=t=out:st={fade_out_start:.2f}:d=1.3[bg];")
+                  f"fade=t=out:st={fade_out_start:.2f}:d=1.3[bg];")
 
         cap_inputs: list[str] = []
         cap_chain = ""
@@ -196,10 +198,10 @@ def make_illustrated_reel(
             # The first phrase is on screen from the very first frame: retention is lost in the
             # first seconds, so the hook must not wait for a fade.
             show_from = 0.0 if i == 0 else max(0.0, start - 0.15)
-            fade_in = 0.15 if i == 0 else 0.4
+            fade_in = "" if i == 0 else f"fade=t=in:st={show_from:.2f}:d=0.4:alpha=1,"
             show_to = end + GAP
             cap_chain += (
-                f"[{idx}:v]format=rgba,fade=t=in:st={show_from:.2f}:d={fade_in}:alpha=1,"
+                f"[{idx}:v]format=rgba,{fade_in}"
                 f"fade=t=out:st={max(show_from, show_to - 0.3):.2f}:d=0.3:alpha=1[c{i}];"
                 f"[{prev}][c{i}]overlay=0:0:enable='between(t,{show_from:.2f},{show_to + 0.05:.2f})'[v{i}];"
             )
