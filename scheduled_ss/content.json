@@ -11844,7 +11844,10 @@
     "fb_caption": "what song was it?",
     "ig_caption": "what song was it?",
     "hook_style": "question",
-    "voice": "am_puck"
+    "voice": "am_puck",
+    "posted_at": "2027-01-02T01:02:59",
+    "fb_url": "https://www.facebook.com/reel/1663284525816300",
+    "ig_url": "skipped: SS_IG_USER_ID not set"
   },
   {
     "id": 625,
